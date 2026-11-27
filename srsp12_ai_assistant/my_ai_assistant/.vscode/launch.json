@@ -1,0 +1,23 @@
+{
+  // Запуск из VS Code: F5 (или «Run and Debug» → выбрать конфигурацию).
+  // Перед запуском backend должен работать: cd ../backend && npm start
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Мой AI-помощник (эмулятор)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      // 10.0.2.2 — это компьютер, на котором запущен эмулятор
+      "toolArgs": ["--dart-define=API_BASE_URL=http://10.0.2.2:3000"]
+    },
+    {
+      "name": "Мой AI-помощник (телефон по Wi-Fi)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      // Замените на IP компьютера в локальной сети (ipconfig → IPv4)
+      "toolArgs": ["--dart-define=API_BASE_URL=http://192.168.1.10:3000"]
+    }
+  ]
+}
